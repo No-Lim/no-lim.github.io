@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Xianliang Wu — Graduate study at Tsinghua University expected in 2027. Research interests in robot learning and multimodal AI." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/jpeg" href="assets/profile.jpg" />
+  <title>Xianliang Wu | Personal Homepage</title>
+  <style>
+    :root {
+      --ink: #4b4f54;
+      --muted: #6f7378;
+      --blue: #1769aa;
+      --line: #e9e9e9;
+      --bg: #fff;
+      --max: 1280px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .site-header {
+      height: 68px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100vw - var(--max)) / 2));
+    }
+    .site-title { font-size: 17px; color: var(--ink); font-weight: 700; white-space: nowrap; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); gap: 28px; }
+    .site-nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: 24px; min-width: 0; }
+    .site-nav a { color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .site-nav a:hover, .site-nav a.active { color: var(--blue); text-decoration: none; }
+    section { scroll-margin-top: 86px; }
+    .theme-toggle {
+      border: 0; background: none; color: var(--ink); cursor: pointer;
+      font-size: 20px; padding: 6px 9px;
+    }
+    .page {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 38px auto 70px;
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+    aside { min-width: 0; }
+    .avatar {
+      width: 230px; height: 230px; border-radius: 0;
+      display: block; object-fit: contain; object-position: center;
+      margin-bottom: 14px;
+      border: 2px solid #d4dde4;
+    }
+    h1 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
+    .chinese-name { color: var(--muted); font-size: 14px; margin-bottom: 2px; }
+    .role { margin: 0 0 3px; color: var(--muted); line-height: 1.5; }
+    .affiliation-row { display: inline; }
+    .mini-school-logo { display: none; }
+    .location { color: var(--muted); margin: 2px 0 8px; }
+    .side-links { display: grid; gap: 8px; margin-top: 8px; }
+    .side-links a, .side-links span { color: var(--muted); font-weight: 400; }
+    .side-links a:hover { color: var(--blue); }
+    .side-note { display: none; }
+    main { min-width: 0; }
+    section { margin: 0 0 48px; }
+    #about { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-size: 27px; line-height: 1.3; font-weight: 700;
+      color: var(--ink); margin: 0 0 17px;
+    }
+    section:not(#about) h2 {
+      font-size: 22px; border-bottom: 1px solid var(--line);
+      padding-bottom: 8px; margin-bottom: 17px;
+    }
+    h2 .emoji { margin-right: 11px; font-size: .95em; }
+    #about h2 .emoji { display: none; }
+    h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+    p { margin: 0 0 20px; }
+    #about p { margin-bottom: 20px; }
+    .lead { font-size: inherit; }
+    .small { color: var(--muted); font-size: 14px; }
+    .news-list, .award-list { padding-left: 50px; margin: 0; }
+    .news-list li, .award-list li { padding-left: 2px; margin: 7px 0; }
+    .award-list { padding-left: 30px; }
+    .award-note { display: inline-block; color: #bb6565; background: #f8eeee; border-radius: 2px; padding: 0 4px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+    body.dark .award-note { color: #f0b0b0; background: #493434; }
+    .date { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .entry { padding: 13px 0 17px; border-bottom: 1px solid var(--line); }
+    .entry:last-child { border-bottom: 0; }
+    .entry-meta { color: var(--muted); font-size: 14px; margin: 1px 0 8px; }
+    .entry p { margin: 5px 0 8px; }
+    .edu-entry { display: flex; align-items: flex-start; gap: 18px; }
+    .edu-logo-wrap {
+      width: 62px; height: 62px; flex: 0 0 62px;
+      display: grid; place-items: center;
+    }
+    .edu-logo { width: 100%; height: 100%; object-fit: contain; }
+    .edu-copy { min-width: 0; }
+    .edu-entry { border-bottom: 0; padding: 9px 0 15px; }
+    .edu-degree { color: var(--ink); font-weight: 400; }
+    .edu-period { color: var(--muted); font-size: 14px; font-style: italic; margin: 3px 0 7px; }
+    .edu-details { margin: 0; padding-left: 21px; }
+    .edu-details li { margin: 3px 0; }
+    .pub-entry { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 22px; align-items: start; }
+    .pub-thumb { display: block; line-height: 0; }
+    .pub-thumb img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .tag, .metric { display: inline-block; font-size: 13px; color: var(--muted); margin: 5px 10px 0 0; }
+    .metrics { margin: 4px 0; }
+    .subheading { font-size: 16px; font-weight: 700; margin: 20px 0 8px; }
+    .publication { padding-left: 25px; margin: 0; }
+    .publication li { margin-bottom: 16px; }
+    .publication .venue { color: var(--muted); font-size: 14px; }
+    .publication p { margin: 4px 0; }
+    .quad-feature { border-bottom: 0; padding-top: 18px; }
+    .quad-feature h3 { font-size: 21px; }
+    .quad-feature h4 { font-size: 17px; margin: 30px 0 8px; color: var(--ink); }
+    .quad-feature p { margin: 7px 0 14px; }
+    .quad-feature figure { margin: 0; min-width: 0; }
+    .quad-feature figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 7px; }
+    .quad-media img, .quad-media video { display: block; width: 100%; height: auto; }
+    .quad-media img { border: 1px solid var(--line); }
+    .quad-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 16px 0 22px; }
+    .quad-media-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .quad-media-grid--three img { aspect-ratio: 1.9 / 1; object-fit: cover; }
+    .quad-media--portrait video { height: auto; }
+    .quad-wide-video { max-width: 760px; margin: 15px auto 24px !important; }
+    .quad-wide-video figcaption { text-align: center; }
+    .quad-hardware-video { width: min(100%, 360px); margin: 16px auto 24px !important; }
+    .quad-hardware-video figcaption { text-align: center; }
+    @media (max-width: 700px) {
+      .quad-media-grid, .quad-media-grid--three { grid-template-columns: 1fr; }
+    }
+    .vlm-feature { padding-top: 20px; }
+    .vlm-feature h3 { font-size: 20px; }
+    .project-detail-list { margin: 8px 0 18px; padding-left: 22px; }
+    .project-detail-list li { margin: 6px 0; }
+    .project-demo { max-width: 760px; margin: 18px auto 24px; }
+    .project-demo video { display: block; width: 100%; height: auto; }
+    .project-demo figcaption { margin-top: 7px; text-align: center; color: var(--muted); font-size: 13px; }
+    .footer { margin-top: 45px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 13px; color: var(--muted); }
+    body.dark { --ink: #d6d9dc; --muted: #a9b0b6; --blue: #77b9ed; --line: #373d44; --bg: #202428; }
+    body.dark .avatar { border-color: #536a79; }
+    @media (max-width: 850px) {
+      .site-header { min-height: 52px; height: auto; padding: 0 16px; flex-wrap: wrap; gap: 0; }
+      .site-title, .theme-toggle { margin: 10px 0; }
+      .theme-toggle { margin-left: auto; }
+      .site-nav { order: 3; flex: 0 0 100%; justify-content: flex-start; gap: 18px; overflow-x: auto; padding: 7px 0 10px; border-top: 1px solid var(--line); }
+      section { scroll-margin-top: 118px; }
+      .page { width: min(720px, calc(100% - 32px)); margin-top: 25px; display: block; }
+      aside { display: grid; grid-template-columns: 48px 1fr; gap: 0 12px; margin-bottom: 24px; align-items: center; }
+      .avatar { width: 44px; height: 44px; font-size: 15px; margin: 0; border-width: 1px; }
+      h1 { font-size: 16px; }
+      .chinese-name, .location, .side-note { display: none; }
+      .side-links { grid-column: 1 / -1; margin-top: 12px; gap: 3px; font-size: 13px; }
+      .role { font-size: 12px; line-height: 1.35; }
+      .role br { display: none; }
+      section { margin-bottom: 35px; }
+      h2 { font-size: 24px; }
+      section:not(#about) h2 { font-size: 20px; }
+      .news-list, .award-list { padding-left: 25px; }
+    }
+    @media (max-width: 1100px) {
+      .pub-entry { grid-template-columns: 1fr; gap: 14px; }
+      .pub-thumb { width: min(100%, 520px); }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+      .page { width: calc(100% - 30px); }
+      .edu-logo-wrap { width: 50px; height: 50px; flex-basis: 50px; }
+      .edu-entry { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="#about">Xianliang Wu</a>
+    <nav class="site-nav" aria-label="Section navigation">
+      <a href="#about">About Me</a>
+      <a href="#news">News</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#awards">Honors and Awards</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">⚙</button>
+  </header>
+  <div class="page">
+    <aside aria-label="Profile">
+      <img class="avatar" src="assets/profile.jpg" alt="Profile portrait" />
+      <div>
+        <h1>Xianliang Wu</h1>
+        <div class="chinese-name">吴宪靓</div>
+        <div class="role">Incoming Master's Student in Electronic Information at Tsinghua University</div>
+        <div class="location">⌖ Beijing, China</div>
+      </div>
+      <div class="side-links">
+        <span>◉ &nbsp; WeChat: SoHungry_wxl</span>
+        <a href="mailto:18812606335@163.com">✉ &nbsp; 18812606335@163.com</a>
+      </div>
+    </aside>
+
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <p class="lead">
+          👋 Welcome to my personal homepage! I am Xianliang Wu. I plan to begin graduate study in the School of Mechanical Engineering (Department of Precision Instrument) at
+          <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener noreferrer">Tsinghua University</a> in 2027. I have joined the <a href="https://www.cbicr.tsinghua.edu.cn/en/about/Introduction.htm" target="_blank" rel="noopener noreferrer">Center for Brain-Inspired Computing Research (CBICR)</a>.
+          I expect to receive a bachelor's degree in Detection, Guidance and Control Technology in 2027 from
+          <a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener noreferrer">Nanjing University of Aeronautics and Astronautics (NUAA)</a>.
+        </p>
+        <p>🔬 My research focuses on robot learning and multimodal AI. I aim to advance robots' locomotion and manipulation capabilities in complex, open physical environments.</p>
+        <p class="small">
+          I am currently taking a gap year before graduate school and actively seeking industry internships. If you know of a suitable opportunity, please feel free to <a href="mailto:18812606335@163.com">contact me</a>!
+        </p>
+      </section>
+
+      <section id="news">
+        <h2><span class="emoji">🔥</span>News</h2>
+        <ul class="news-list">
+          <li><span class="date">[2026.12]</span> My autonomous vehicle navigation system was approved through NUAA's high-level undergraduate capstone substitution program and earned an Excellent grade.</li>
+          <li><span class="date">[2026.09]</span> I passed Tsinghua University's recommended graduate admission assessment and joined the <a href="https://www.cbicr.tsinghua.edu.cn/en/about/Introduction.htm" target="_blank" rel="noopener noreferrer">Center for Brain-Inspired Computing Research (CBICR)</a> in the Department of Precision Instrument to work on artificial general intelligence.</li>
+        </ul>
+      </section>
+
+      <section id="education">
+        <h2><span class="emoji">🎓</span>Education</h2>
+        <div class="entry edu-entry">
+          <div class="edu-logo-wrap">
+            <img class="edu-logo" src="assets/tsinghua.png" alt="Tsinghua University emblem" />
+          </div>
+          <div class="edu-copy">
+            <h3><a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener noreferrer">Tsinghua University</a><span class="edu-degree"> | M.Eng. in Electronic Information</span></h3>
+            <div class="edu-period">2027.09 – 2029.06 (expected)</div>
+            <ul class="edu-details">
+              <li>School of Mechanical Engineering · Department of Precision Instrument · Year 0 (gap year)</li>
+              <li>Research focus: Multimodal AI and Embodied Intelligence</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry edu-entry">
+          <div class="edu-logo-wrap">
+            <img class="edu-logo" src="assets/nuaa.png" alt="Nanjing University of Aeronautics and Astronautics emblem" />
+          </div>
+          <div class="edu-copy">
+            <h3><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener noreferrer">Nanjing University of Aeronautics and Astronautics (NUAA)</a><span class="edu-degree"> | B.Eng. in Detection, Guidance and Control Technology</span></h3>
+            <div class="edu-period">2023.09 – 2027.06</div>
+            <ul class="edu-details">
+              <li>School of Automation</li>
+              <li>Research focus: Control Theory and Reinforcement Learning</li>
+              <li>Rank: 1/69 (first in major)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2><span class="emoji">🚀</span>Projects</h2>
+
+        <article class="entry quad-feature">
+          <h3>1. End-to-End Design: Quadruped Robot Learning and Sim-to-Real Deployment</h3>
+          <div class="entry-meta">Low-cost research platform · Isaac Lab · MuJoCo · Hardware prototype</div>
+          <p>
+            I independently designed the quadruped's complete mechanical and electrical systems as the basis for a low-cost locomotion research platform.
+            The workflow connects mechanical and electrical integration, policy training in Isaac Lab,
+            validation in MuJoCo, and tests on the physical robot.
+          </p>
+
+          <h4>Platform and development workflow</h4>
+          <p>
+            The goal is an accessible robot for teaching, competition experiments, and early research.
+            The project plan moves from the robot and its electronics to simulation training,
+            then to cross-simulator checks and hardware deployment.
+          </p>
+
+          <h4>Isaac Lab policy training</h4>
+          <p>
+            Locomotion policies are trained in parallel simulated environments. The two clips show
+            behavior on flat and rough terrain, while the three stills show successive stages of stair climbing in simulation.
+          </p>
+          <div class="quad-media-grid">
+            <figure class="quad-media">
+              <video controls preload="metadata" playsinline poster="assets/quadruped/isaac-flat-poster.jpg" aria-label="Isaac Lab flat-terrain training video">
+                <source src="assets/quadruped/isaac-flat-trimmed.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Isaac Lab: flat-terrain simulation.</figcaption>
+            </figure>
+            <figure class="quad-media">
+              <video controls preload="metadata" playsinline poster="assets/quadruped/isaac-rough-poster.jpg" aria-label="Isaac Lab rough-terrain training video">
+                <source src="assets/quadruped/isaac-rough-trimmed.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Isaac Lab: rough-terrain simulation.</figcaption>
+            </figure>
+          </div>
+          <div class="quad-media-grid quad-media-grid--three">
+            <figure class="quad-media"><img src="assets/quadruped/steps-1.png" alt="Quadruped approaching stairs in a simulated stair-climbing sequence" loading="lazy" /><figcaption>Stair climbing: approach.</figcaption></figure>
+            <figure class="quad-media"><img src="assets/quadruped/steps-2.png" alt="Quadruped lifting its body onto the stairs in simulation" loading="lazy" /><figcaption>Stair climbing: stepping up.</figcaption></figure>
+            <figure class="quad-media"><img src="assets/quadruped/steps-3.png" alt="Quadruped continuing to climb the stairs in simulation" loading="lazy" /><figcaption>Stair climbing: continuing ascent.</figcaption></figure>
+          </div>
+
+          <h4>Cross-simulator validation</h4>
+          <p>
+            MuJoCo provides a separate dynamics environment for checking the locomotion policy
+            before moving it to hardware. The clip shows the quadruped running in that simulator.
+          </p>
+          <figure class="quad-media quad-wide-video">
+            <video controls preload="metadata" playsinline aria-label="Quadruped policy running in MuJoCo">
+              <source src="assets/quadruped/mujoco-policy.mp4" type="video/mp4" />
+            </video>
+            <figcaption>MuJoCo: policy validation run.</figcaption>
+          </figure>
+
+          <h4>Hardware integration and testing</h4>
+          <p>
+            The physical prototype combines the quadruped body with onboard control electronics.
+            Deployment work includes IMU alignment, joint-zero calibration, actuator directions,
+            communication delay, and signal filtering. The video shows an early demonstration of the physical prototype.
+          </p>
+          <figure class="quad-media quad-media--portrait quad-hardware-video">
+            <video controls preload="metadata" playsinline poster="assets/quadruped/hardware-poster.jpg" aria-label="Quadruped hardware prototype demonstration video">
+              <source src="assets/quadruped/hardware-test.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Physical quadruped prototype in operation.</figcaption>
+          </figure>
+        </article>
+
+        <article class="entry vlm-feature">
+          <h3>2. VLM Agent-Guided Compliant Manipulation with Diffusion Policy and Tactile Force Control</h3>
+          <div class="entry-meta">Course project · 2026.05–2026.07 · Franka robot</div>
+          <p>
+            Built a fine-manipulation system for a two-paper-cup pouring task.
+            It combines a Qwen3-VL agent for language-driven task planning,
+            a diffusion policy for continuous motion, and tactile force feedback for closed-loop control.
+          </p>
+          <ul class="project-detail-list">
+            <li>Collected paired action and force data through FACTR teleoperation and used them to train the diffusion policy.</li>
+            <li>Built a temporal convolutional network (TCN) to estimate interaction force from tactile signals and adjust the gripper and end-effector compliance.</li>
+            <li>Used the cup-pouring task to study how force feedback supports stable and safe fine manipulation.</li>
+          </ul>
+          <figure class="project-demo">
+            <video controls preload="metadata" playsinline poster="assets/vlm-agent/franka-poster-cropped.jpg" aria-label="Franka robot performing a two-paper-cup pouring task">
+              <source src="assets/vlm-agent/franka-cup-pouring-cropped.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Franka robot demonstration: language-guided cup pouring with force-aware manipulation.</figcaption>
+          </figure>
+        </article>
+        <div class="entry">
+          <div>
+            <h3>3. Humanoid Mobile Manipulation with VLA Models</h3>
+            <div class="entry-meta">Ongoing research · Simulation-driven data generation · 2026</div>
+            <p>
+              Exploring a zero-teleoperation data pipeline for humanoid mobile manipulation.
+              The work focuses on simulation-based trajectory generation, 3D scene representation,
+              and post-training of vision-language-action policies.
+            </p>
+            <span class="tag">VLA</span><span class="tag">World Models</span><span class="tag">MuJoCo</span><span class="tag">3DGS</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="publications">
+        <h2><span class="emoji">📝</span>Publications</h2>
+        <div class="entry pub-entry">
+          <a class="pub-thumb" href="assets/meg-yolo-overview.png" target="_blank" rel="noopener noreferrer" aria-label="View full MEG-YOLO framework overview">
+            <img src="assets/meg-yolo-overview.png" alt="MEG-YOLO framework overview" loading="lazy" />
+          </a>
+          <div>
+            <h3>A UAV-based Wind Turbine Blade Defect Detection Framework Integrating Multi-scale Edge Enhancement Convolution and Gated Modulation Unit</h3>
+            <div class="entry-meta">First-author manuscript · Submitted to IEEE Sensors Journal (JSEN) · Under review</div>
+            <p>
+              Designed an edge information extraction module to capture stable edge features
+              of wind turbine blade defects in UAV imagery. The MEG-YOLO framework also uses
+              multiscale feature enhancement and gated modulation to reduce background interference.
+            </p>
+          </div>
+        </div>
+        <div class="entry pub-entry">
+          <a class="pub-thumb" href="assets/formation-control-overview.png" target="_blank" rel="noopener noreferrer" aria-label="View full Multi-robot formation control network overview">
+            <img src="assets/formation-control-overview.png" alt="Multi-robot formation control network overview" loading="lazy" />
+          </a>
+          <div>
+            <h3 lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=MOUK8YU0o6bPExt2vzaxsR9zpQBOynrJuLC1v1wq0RJk9GXbHQ5MocFxmBNUK7358vA9G3WghwClH2RGDKWR1nG9nX8IvrXLXRjCsQ7LZ9CJfsCbAS5F57dL5XSabDZ7ReCas3nqfxUs3Y-8ntuyCcjEmRNn0dGhfBbTQZF6B2N4L27x7V38hg==" target="_blank" rel="noopener noreferrer">融合时空感知与图注意力机制的多移动机器人深度强化学习编队控制</a></h3>
+            <div class="entry-meta" lang="zh-CN">解明扬 · 王家欣 · 冉皓天 · <strong>吴宪靓</strong> · 余子锐</div>
+            <div class="entry-meta" lang="zh-CN">《电光与控制》, 2026, 33(05): 1–7</div>
+            <p>Proposes an LSTM-GAT-MADDPG method to improve convergence, success rate, and formation keeping for mobile robots in narrow passages.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="awards">
+        <h2><span class="emoji">🏅</span>Honors and Awards</h2>
+        <ul class="award-list">
+          <li>National Scholarship <span class="award-note">Twice</span> <span class="award-note">Top 1%</span></li>
+          <li>Weichai Power Scholarship <span class="award-note">Top 5%</span></li>
+          <li>National Second Prize, National Undergraduate Smart Car Competition <span class="award-note">Top 5%</span></li>
+          <li>National Second Prize, National Undergraduate Embedded Chip and System Design Competition <span class="award-note">Top 5%</span></li>
+          <li>Meritorious Winner, Mathematical Contest in Modeling (MCM)</li>
+          <li>First Prize, Jiangsu Undergraduate Electronic Design Competition</li>
+          <li>Baidu PaddlePaddle AI online challenge <span class="award-note">13th nationally</span></li>
+        </ul>
+      </section>
+
+      <div class="footer">
+        © 2026 Xianliang Wu · Built with a clean academic-homepage layout.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+    const navLinks = [...document.querySelectorAll('.site-nav a')];
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        navLinks.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
+      }
+    }, { rootMargin: '-18% 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
