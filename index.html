@@ -106,12 +106,7 @@
       display: grid; place-items: center;
     }
     .edu-logo { width: 100%; height: 100%; object-fit: contain; }
-    .experience-mark {
-      width: 62px; height: 62px; display: grid; place-items: center;
-      border: 1px solid var(--line); border-radius: 10px;
-      color: var(--blue); background: #f3f7fa;
-      font-size: 20px; font-weight: 700; letter-spacing: -1px;
-    }
+    .experience-logo { object-fit: cover; background: #fff; border-radius: 4px; }
     .edu-copy { min-width: 0; }
     .edu-entry { border-bottom: 0; padding: 9px 0 15px; }
     .edu-degree { color: var(--ink); font-weight: 400; }
@@ -156,7 +151,6 @@
     .project-demo figcaption { margin-top: 7px; text-align: center; color: var(--muted); font-size: 13px; }
     body.dark { --ink: #d6d9dc; --muted: #a9b0b6; --blue: #77b9ed; --line: #373d44; --bg: #202428; }
     body.dark .avatar { border-color: #536a79; }
-    body.dark .experience-mark { background: #2a353e; }
     @media (max-width: 850px) {
       .site-header { min-height: 52px; height: auto; padding: 0 16px; flex-wrap: wrap; gap: 0; }
       .site-title, .theme-toggle { margin: 10px 0; }
@@ -184,7 +178,6 @@
       body { font-size: 15px; }
       .page { width: calc(100% - 30px); }
       .edu-logo-wrap { width: 50px; height: 50px; flex-basis: 50px; }
-      .experience-mark { width: 50px; height: 50px; font-size: 17px; }
       .edu-entry { gap: 12px; }
     }
   </style>
@@ -275,7 +268,9 @@
       <section id="experience">
         <h2><span class="emoji">💼</span>Experience</h2>
         <div class="entry edu-entry">
-          <div class="edu-logo-wrap"><span class="experience-mark" aria-hidden="true">LV</span></div>
+          <div class="edu-logo-wrap">
+            <img class="edu-logo experience-logo" src="assets/latentverse.png" alt="LatentVerse logo" />
+          </div>
           <div class="edu-copy">
             <h3>LatentVerse<span class="edu-degree"> | Research Intern</span></h3>
             <div class="edu-period">2026.12 – Present</div>
