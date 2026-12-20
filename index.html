@@ -123,32 +123,6 @@
     .publication li { margin-bottom: 16px; }
     .publication .venue { color: var(--muted); font-size: 14px; }
     .publication p { margin: 4px 0; }
-    .quad-feature { border-bottom: 0; padding-top: 18px; }
-    .quad-feature h3 { font-size: 21px; }
-    .quad-feature h4 { font-size: 17px; margin: 30px 0 8px; color: var(--ink); }
-    .quad-feature p { margin: 7px 0 14px; }
-    .quad-feature figure { margin: 0; min-width: 0; }
-    .quad-feature figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 7px; }
-    .quad-media img, .quad-media video { display: block; width: 100%; height: auto; }
-    .quad-media img { border: 1px solid var(--line); }
-    .quad-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 16px 0 22px; }
-    .quad-media-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .quad-media-grid--three img { aspect-ratio: 1.9 / 1; object-fit: cover; }
-    .quad-media--portrait video { height: auto; }
-    .quad-wide-video { max-width: 760px; margin: 15px auto 24px !important; }
-    .quad-wide-video figcaption { text-align: center; }
-    .quad-hardware-video { width: min(100%, 360px); margin: 16px auto 24px !important; }
-    .quad-hardware-video figcaption { text-align: center; }
-    @media (max-width: 700px) {
-      .quad-media-grid, .quad-media-grid--three { grid-template-columns: 1fr; }
-    }
-    .vlm-feature { padding-top: 20px; }
-    .vlm-feature h3 { font-size: 20px; }
-    .project-detail-list { margin: 8px 0 18px; padding-left: 22px; }
-    .project-detail-list li { margin: 6px 0; }
-    .project-demo { max-width: 760px; margin: 18px auto 24px; }
-    .project-demo video { display: block; width: 100%; height: auto; }
-    .project-demo figcaption { margin-top: 7px; text-align: center; color: var(--muted); font-size: 13px; }
     body.dark { --ink: #d6d9dc; --muted: #a9b0b6; --blue: #77b9ed; --line: #373d44; --bg: #202428; }
     body.dark .avatar { border-color: #536a79; }
     @media (max-width: 850px) {
@@ -190,7 +164,6 @@
       <a href="#news">News</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#awards">Honors and Awards</a>
     </nav>
@@ -280,111 +253,6 @@
             </ul>
           </div>
         </div>
-      </section>
-
-      <section id="projects">
-        <h2><span class="emoji">🚀</span>Projects</h2>
-
-        <article class="entry quad-feature">
-          <h3>1. End-to-End Design: Quadruped Robot Learning and Sim-to-Real Deployment</h3>
-          <div class="entry-meta">Low-cost research platform · Isaac Lab · MuJoCo · Hardware prototype</div>
-          <p>
-            I independently designed the quadruped's complete mechanical and electrical systems as the basis for a low-cost locomotion research platform.
-            The workflow connects mechanical and electrical integration, policy training in Isaac Lab,
-            validation in MuJoCo, and tests on the physical robot.
-          </p>
-
-          <h4>Platform and development workflow</h4>
-          <p>
-            The goal is an accessible robot for teaching, competition experiments, and early research.
-            The project plan moves from the robot and its electronics to simulation training,
-            then to cross-simulator checks and hardware deployment.
-          </p>
-
-          <h4>Isaac Lab policy training</h4>
-          <p>
-            Locomotion policies are trained in parallel simulated environments. The two clips show
-            behavior on flat and rough terrain, while the three stills show successive stages of stair climbing in simulation.
-          </p>
-          <div class="quad-media-grid">
-            <figure class="quad-media">
-              <video controls preload="metadata" playsinline poster="assets/quadruped/isaac-flat-poster.jpg" aria-label="Isaac Lab flat-terrain training video">
-                <source src="assets/quadruped/isaac-flat-trimmed.mp4" type="video/mp4" />
-              </video>
-              <figcaption>Isaac Lab: flat-terrain simulation.</figcaption>
-            </figure>
-            <figure class="quad-media">
-              <video controls preload="metadata" playsinline poster="assets/quadruped/isaac-rough-poster.jpg" aria-label="Isaac Lab rough-terrain training video">
-                <source src="assets/quadruped/isaac-rough-trimmed.mp4" type="video/mp4" />
-              </video>
-              <figcaption>Isaac Lab: rough-terrain simulation.</figcaption>
-            </figure>
-          </div>
-          <div class="quad-media-grid quad-media-grid--three">
-            <figure class="quad-media"><img src="assets/quadruped/steps-1.png" alt="Quadruped approaching stairs in a simulated stair-climbing sequence" loading="lazy" /><figcaption>Stair climbing: approach.</figcaption></figure>
-            <figure class="quad-media"><img src="assets/quadruped/steps-2.png" alt="Quadruped lifting its body onto the stairs in simulation" loading="lazy" /><figcaption>Stair climbing: stepping up.</figcaption></figure>
-            <figure class="quad-media"><img src="assets/quadruped/steps-3.png" alt="Quadruped continuing to climb the stairs in simulation" loading="lazy" /><figcaption>Stair climbing: continuing ascent.</figcaption></figure>
-          </div>
-
-          <h4>Cross-simulator validation</h4>
-          <p>
-            MuJoCo provides a separate dynamics environment for checking the locomotion policy
-            before moving it to hardware. The clip shows the quadruped running in that simulator.
-          </p>
-          <figure class="quad-media quad-wide-video">
-            <video controls preload="metadata" playsinline aria-label="Quadruped policy running in MuJoCo">
-              <source src="assets/quadruped/mujoco-policy.mp4" type="video/mp4" />
-            </video>
-            <figcaption>MuJoCo: policy validation run.</figcaption>
-          </figure>
-
-          <h4>Hardware integration and testing</h4>
-          <p>
-            The physical prototype combines the quadruped body with onboard control electronics.
-            Deployment work includes IMU alignment, joint-zero calibration, actuator directions,
-            communication delay, and signal filtering. The video shows an early demonstration of the physical prototype.
-          </p>
-          <figure class="quad-media quad-media--portrait quad-hardware-video">
-            <video controls preload="metadata" playsinline poster="assets/quadruped/hardware-poster.jpg" aria-label="Quadruped hardware prototype demonstration video">
-              <source src="assets/quadruped/hardware-test.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Physical quadruped prototype in operation.</figcaption>
-          </figure>
-        </article>
-
-        <article class="entry vlm-feature">
-          <h3>2. VLM Agent-Guided Compliant Manipulation with Diffusion Policy and Tactile Force Control</h3>
-          <div class="entry-meta">Course project · 2026.05–2026.07 · Franka robot</div>
-          <p>
-            Built a fine-manipulation system for a two-paper-cup pouring task.
-            It combines a Qwen3-VL agent for language-driven task planning,
-            a diffusion policy for continuous motion, and tactile force feedback for closed-loop control.
-          </p>
-          <ul class="project-detail-list">
-            <li>Collected paired action and force data through FACTR teleoperation and used them to train the diffusion policy.</li>
-            <li>Built a temporal convolutional network (TCN) to estimate interaction force from tactile signals and adjust the gripper and end-effector compliance.</li>
-            <li>Used the cup-pouring task to study how force feedback supports stable and safe fine manipulation.</li>
-          </ul>
-          <figure class="project-demo">
-            <video controls preload="metadata" playsinline poster="assets/vlm-agent/franka-poster-cropped.jpg" aria-label="Franka robot performing a two-paper-cup pouring task">
-              <source src="assets/vlm-agent/franka-cup-pouring-optimized.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Franka robot demonstration: language-guided cup pouring with force-aware manipulation.</figcaption>
-          </figure>
-        </article>
-        <div class="entry">
-          <div>
-            <h3>3. Humanoid Mobile Manipulation with VLA Models</h3>
-            <div class="entry-meta">Ongoing research · Simulation-driven data generation · 2026</div>
-            <p>
-              Exploring a zero-teleoperation data pipeline for humanoid mobile manipulation.
-              The work focuses on simulation-based trajectory generation, 3D scene representation,
-              and post-training of vision-language-action policies.
-            </p>
-            <span class="tag">VLA</span><span class="tag">World Models</span><span class="tag">MuJoCo</span><span class="tag">3DGS</span>
-          </div>
-        </div>
-
       </section>
 
       <section id="publications">

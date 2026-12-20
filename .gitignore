@@ -7,3 +7,7 @@ assets/quadruped/platform-overview.png
 assets/vlm-agent/franka-cup-pouring-muted.mp4
 assets/vlm-agent/poster.jpg
 assets/vlm-agent/franka-cup-pouring-cropped.mp4
+
+# Keep demos local while the Projects section is offline.
+/assets/quadruped/
+/assets/vlm-agent/
