@@ -113,16 +113,9 @@
     .edu-period { color: var(--muted); font-size: 14px; font-style: italic; margin: 3px 0 7px; }
     .edu-details { margin: 0; padding-left: 21px; }
     .edu-details li { margin: 3px 0; }
-    .pub-entry { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 22px; align-items: start; }
-    .pub-thumb { display: block; line-height: 0; }
-    .pub-thumb img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
     .tag, .metric { display: inline-block; font-size: 13px; color: var(--muted); margin: 5px 10px 0 0; }
     .metrics { margin: 4px 0; }
     .subheading { font-size: 16px; font-weight: 700; margin: 20px 0 8px; }
-    .publication { padding-left: 25px; margin: 0; }
-    .publication li { margin-bottom: 16px; }
-    .publication .venue { color: var(--muted); font-size: 14px; }
-    .publication p { margin: 4px 0; }
     body.dark { --ink: #d6d9dc; --muted: #a9b0b6; --blue: #77b9ed; --line: #373d44; --bg: #202428; }
     body.dark .avatar { border-color: #536a79; }
     @media (max-width: 850px) {
@@ -145,8 +138,6 @@
       .news-list, .award-list { padding-left: 25px; }
     }
     @media (max-width: 1100px) {
-      .pub-entry { grid-template-columns: 1fr; gap: 14px; }
-      .pub-thumb { width: min(100%, 520px); }
     }
     @media (max-width: 480px) {
       body { font-size: 15px; }
@@ -164,7 +155,6 @@
       <a href="#news">News</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
-      <a href="#publications">Publications</a>
       <a href="#awards">Honors and Awards</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">⚙</button>
@@ -189,7 +179,7 @@
         <h2>About Me</h2>
         <p class="lead">
           👋 Welcome to my personal homepage! I am Xianliang Wu. I plan to begin graduate study in the School of Mechanical Engineering (Department of Precision Instrument) at
-          <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener noreferrer">Tsinghua University</a> in 2027. I have joined the <a href="https://www.cbicr.tsinghua.edu.cn/en/about/Introduction.htm" target="_blank" rel="noopener noreferrer">Center for Brain-Inspired Computing Research (CBICR)</a>.
+          <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener noreferrer">Tsinghua University</a> in 2027.
           I expect to receive a bachelor's degree in Detection, Guidance and Control Technology in 2027 from
           <a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener noreferrer">Nanjing University of Aeronautics and Astronautics (NUAA)</a>.
         </p>
@@ -203,7 +193,7 @@
         <h2><span class="emoji">🔥</span>News</h2>
         <ul class="news-list">
           <li><span class="date">[2026.12]</span> My autonomous vehicle navigation system was approved through NUAA's high-level undergraduate capstone substitution program and earned an Excellent grade.</li>
-          <li><span class="date">[2026.09]</span> I passed Tsinghua University's recommended graduate admission assessment and joined the <a href="https://www.cbicr.tsinghua.edu.cn/en/about/Introduction.htm" target="_blank" rel="noopener noreferrer">Center for Brain-Inspired Computing Research (CBICR)</a> in the Department of Precision Instrument to work on artificial general intelligence.</li>
+          <li><span class="date">[2026.09]</span> I passed Tsinghua University's recommended graduate admission assessment.</li>
         </ul>
       </section>
 
@@ -251,35 +241,6 @@
               <li>Research focus: Robot-Use Agent (RUA) systems and Real2Sim2Real data loops for embodied AI</li>
               <li>Mentored by <a href="https://cladernyjorn.github.io/" target="_blank" rel="noopener noreferrer">Jianke Zhang</a></li>
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="publications">
-        <h2><span class="emoji">📝</span>Publications</h2>
-        <div class="entry pub-entry">
-          <a class="pub-thumb" href="assets/meg-yolo-overview.png" target="_blank" rel="noopener noreferrer" aria-label="View full MEG-YOLO framework overview">
-            <img src="assets/meg-yolo-overview.png" alt="MEG-YOLO framework overview" loading="lazy" />
-          </a>
-          <div>
-            <h3>A UAV-based Wind Turbine Blade Defect Detection Framework Integrating Multi-scale Edge Enhancement Convolution and Gated Modulation Unit</h3>
-            <div class="entry-meta">First-author manuscript · Submitted to IEEE Sensors Journal (JSEN) · Under review</div>
-            <p>
-              Designed an edge information extraction module to capture stable edge features
-              of wind turbine blade defects in UAV imagery. The MEG-YOLO framework also uses
-              multiscale feature enhancement and gated modulation to reduce background interference.
-            </p>
-          </div>
-        </div>
-        <div class="entry pub-entry">
-          <a class="pub-thumb" href="assets/formation-control-overview.png" target="_blank" rel="noopener noreferrer" aria-label="View full Multi-robot formation control network overview">
-            <img src="assets/formation-control-overview.png" alt="Multi-robot formation control network overview" loading="lazy" />
-          </a>
-          <div>
-            <h3 lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=MOUK8YU0o6bPExt2vzaxsR9zpQBOynrJuLC1v1wq0RJk9GXbHQ5MocFxmBNUK7358vA9G3WghwClH2RGDKWR1nG9nX8IvrXLXRjCsQ7LZ9CJfsCbAS5F57dL5XSabDZ7ReCas3nqfxUs3Y-8ntuyCcjEmRNn0dGhfBbTQZF6B2N4L27x7V38hg==" target="_blank" rel="noopener noreferrer">融合时空感知与图注意力机制的多移动机器人深度强化学习编队控制</a></h3>
-            <div class="entry-meta" lang="zh-CN">解明扬 · 王家欣 · 冉皓天 · <strong>吴宪靓</strong> · 余子锐</div>
-            <div class="entry-meta" lang="zh-CN">《电光与控制》, 2026, 33(05): 1–7</div>
-            <p>Proposes an LSTM-GAT-MADDPG method to improve convergence, success rate, and formation keeping for mobile robots in narrow passages.</p>
           </div>
         </div>
       </section>
