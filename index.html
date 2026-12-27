@@ -193,6 +193,43 @@
       .period .city {padding-left:9px;}
       .work-list {padding-left:21px;}
     }
+    #projects {container-type:inline-size}
+    .project {display:grid;grid-template-columns:41.5% minmax(0,1fr);align-items:center;gap:24px;padding-top:4px;scroll-margin-top:145px}
+    .project h3 {font-size:18px;line-height:1.4;margin:0 0 7px;text-wrap:pretty}
+    .project h3 a {font-weight:700}
+    .project .credits {font-size:14px;line-height:1.6;margin:0;color:var(--muted)}
+    .credits strong {color:var(--ink);font-weight:600}
+    .project .summary {font-size:15.5px;line-height:1.6;margin:10px 0}
+    .resources {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;font-size:15px}
+    .resources a {white-space:nowrap}
+    .resources a:not(:last-child)::after {content:"·";margin:0 9px;color:var(--muted);font-weight:400;display:inline-block}
+    .diagram {display:block;background:white;border:1px solid var(--line);border-radius:5px;cursor:zoom-in;width:100%;padding:7px;position:relative}
+    .diagram img {width:100%;display:block}
+    .diagram:hover,.diagram:focus-visible {border-color:var(--blue)}
+    .diagram svg {position:absolute;right:6px;top:6px;width:23px;height:23px;padding:3px;background:#fff;border:1px solid #dde4eb;color:#355976;border-radius:4px;opacity:0}
+    .diagram:hover svg,.diagram:focus-visible svg {opacity:1}
+    #detail {max-width:96vw;width:1400px;padding:0;background:#fff;color:#344453;border:0;border-radius:8px;max-height:94vh;overflow:auto}
+    #detail::backdrop {background:rgba(9,20,34,.74)}
+    #detail header {display:flex;align-items:center;justify-content:space-between;padding:8px 12px 6px 18px;position:sticky;top:0;background:#fff;font-size:15px}
+    #detail button {font:24px/1 Arial;color:inherit;background:none;border:0;cursor:pointer;padding:6px 10px}
+    #detail img {margin:0 auto 12px;display:block;width:98%;max-height:calc(92vh - 70px);object-fit:contain}
+    body:has(#detail[open]) {overflow:hidden}
+    @container (max-width: 606px) {
+      .project {grid-template-columns:1fr;gap:16px}
+      .diagram {max-width:520px;justify-self:center}
+      .project h3 {font-size:17px;text-wrap:pretty}
+      .project .summary {font-size:15px}
+      .resources {font-size:14px}
+      .resources a:not(:last-child)::after {margin:0 6px}
+    }
+    @media (max-width: 600px) {
+      .site-nav {gap:14px}
+      .site-nav a {font-size:13px}
+      #detail img {width:850px;max-width:none;max-height:none}
+      #detail header {left:0}
+      #detail {width:calc(100vw - 20px)}
+    }
+    @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto} }
   </style>
 </head>
 <body>
@@ -203,6 +240,7 @@
       <a href="#news">News</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#awards">Awards</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">⚙</button>
@@ -289,6 +327,27 @@
         </ul>
       </section>
 
+      <section id="projects">
+        <h2><span class="emoji" aria-hidden="true">🚀</span>Projects</h2>
+        <article class="project" id="versal">
+          <button class="diagram" type="button" aria-haspopup="dialog" aria-controls="detail" aria-label="Enlarge the Versal system overview">
+            <img src="assets/versal-fig1.png" alt="Versal overview showing training data, integration with a language model and transfer to different robots" width="1652" height="799" style="height:auto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+          </button>
+          <div>
+            <h3><a href="https://latentversetech.com/blog/versal.html" target="_blank" rel="noopener noreferrer">Versal: Generalizable, <span style="white-space:nowrap">Language-Steerable</span> <span style="white-space:nowrap">Control Across Every Robot</span></a></h3>
+            <p class="credits">LatentVerse Team &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; <strong>Contributor</strong></p>
+            <p class="summary">Versal is a generalist robot manipulation model that achieves fine-grained language steerability and cross-embodiment generalization.</p>
+            <div class="resources">
+              <a href="https://latentversetech.com/assets/docs/versal_technical_report.pdf" target="_blank" rel="noopener noreferrer">Technical Report</a>
+              <a href="https://mp.weixin.qq.com/s/5-k7Fsc3sw9PI0uQ74m69A" lang="zh-CN" target="_blank" rel="noopener noreferrer">机器之心</a>
+              <a href="https://github.com/LatentVerseTech/Versal" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://latentversetech.com/blog/versal.html" target="_blank" rel="noopener noreferrer">Project Page</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
       <section id="awards">
         <h2><span class="emoji">🏅</span>Awards</h2>
         <ul class="award-list">
@@ -309,14 +368,32 @@
     document.querySelector('.theme-toggle').addEventListener('click', () => {
       document.body.classList.toggle('dark');
     });
-    const navLinks = [...document.querySelectorAll('.site-nav a')];
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        navLinks.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
-      }
-    }, { rootMargin: '-18% 0px -65% 0px' });
-    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+  </script>
+  <dialog id="detail" aria-labelledby="detail-heading">
+    <header><strong id="detail-heading">Versal overview · Fig. 1</strong><button type="button" aria-label="Close">×</button></header>
+    <img alt="Figure 1 from the Versal Technical Report">
+  </dialog>
+  <script>
+    const detail=document.getElementById('detail');
+    document.querySelector('.diagram').addEventListener('click',()=>{
+      detail.querySelector('img').src=document.querySelector('.diagram img').src;
+      detail.showModal();
+      detail.scrollTo(0,0);
+    });
+    detail.querySelector('button').onclick=()=>detail.close();
+    detail.onclick=e=>{if(e.target===detail)detail.close()};
+    const links=Array.from(document.querySelectorAll('.site-nav a'));
+    function setActive(){
+      const y=document.querySelector('.site-header').offsetHeight+Math.min(innerHeight*.3,240);
+      const activeHash=location.hash==="#versal"?"#projects":location.hash;
+      const chosen=links.find(a=>a.hash===activeHash);
+      const box=chosen&&document.querySelector(chosen.hash).getBoundingClientRect();
+      const current=box&&box.top>=0&&box.top<innerHeight*.55?chosen:links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<y).pop()||links[0];
+      links.forEach(a=>a.classList.toggle('active',a===current));
+    }
+    addEventListener('scroll',setActive,{passive:true});
+    addEventListener('resize',setActive);addEventListener('hashchange',setActive);
+    addEventListener('load',setActive);
   </script>
 </body>
 </html>
