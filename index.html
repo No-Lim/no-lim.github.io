@@ -108,9 +108,7 @@
       display: grid; place-items: center;
     }
     .edu-logo { width: 100%; height: 100%; object-fit: contain; }
-    .experience-logo { object-fit: cover; background: #fff; border-radius: 4px; }
     .edu-copy { min-width: 0; }
-    .experience-project a { display: inline-block; white-space: nowrap; }
     .edu-entry { border-bottom: 0; padding: 9px 0 15px; }
     .edu-degree { color: var(--ink); font-weight: 400; }
     .edu-period { color: var(--muted); font-size: 14px; font-style: italic; margin: 3px 0 7px; }
@@ -164,6 +162,37 @@
       .page { width: calc(100% - 30px); }
       .edu-logo-wrap { width: 50px; height: 50px; flex-basis: 50px; }
       .edu-entry { gap: 12px; }
+    }
+    #experience .internship {display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px 4px;font-size:1.04em;}
+    .internship .position {display:flex;align-items:center;gap:9px;}
+    .internship .mentor {font-size:.95em;font-weight:400;white-space:nowrap;}
+    .internship a, .work-list strong a {font-weight:700;}
+    #experience {container-type:inline-size;}
+    @container (min-width: 520px) {
+      .internship .mentor {border-left:1px solid var(--line);padding-left:14px;}
+    }
+    @container (min-width: 836px) {
+      .internship .period {margin-left:auto;}
+    }
+    @container (max-width: 835px) {
+      .internship .period {flex-basis:100%;}
+    }
+    @container (max-width: 519px) {
+      .internship .mentor {flex-basis:100%;}
+    }
+    .internship img {width:auto;height:2.5em;background:white;border-radius:3px;}
+    .internship .period {display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px;font-weight:400;font-size:.95em;}
+    .period .city {border-left:1px solid var(--muted);padding-left:14px;line-height:1.05;}
+    .work-list {padding-left:30px;margin:0;}
+    .work-list li {padding-left:2px;margin:7px 0;}
+    .work-list a {white-space:nowrap;}
+    @media (max-width: 600px) {
+      #experience .internship {margin-left:0;font-size:1em;}
+      .internship .position {gap:5px;}
+      .internship img {height:2.1em;}
+      .internship .period {font-size:.93em;gap:0 9px;}
+      .period .city {padding-left:9px;}
+      .work-list {padding-left:21px;}
     }
   </style>
 </head>
@@ -249,25 +278,16 @@
       </section>
 
       <section id="experience">
-        <h2><span class="emoji">💼</span>Experience</h2>
-        <div class="entry edu-entry">
-          <div class="edu-logo-wrap">
-            <img class="edu-logo experience-logo" src="assets/latentverse.png" alt="LatentVerse logo" />
-          </div>
-          <div class="edu-copy">
-            <h3><a href="https://latentversetech.com/index.html" target="_blank" rel="noopener noreferrer">LatentVerse</a><span class="edu-degree"> | Research Intern</span></h3>
-            <div class="edu-period">2026.12 – Present</div>
-            <ul class="edu-details">
-              <li class="experience-project">
-                <strong>Versal</strong> — A general-purpose foundation model for robotic manipulation. <em>Contributor.</em><br />
-                <a href="https://latentversetech.com/assets/docs/versal_technical_report.pdf" target="_blank" rel="noopener noreferrer">[Technical Report]</a>
-                <a href="https://mp.weixin.qq.com/s/5-k7Fsc3sw9PI0uQ74m69A" lang="zh-CN" target="_blank" rel="noopener noreferrer">[机器之心]</a>
-              </li>
-              <li>Research focus: Robot-Use Agents (RUA) and Real2Sim2Real</li>
-              <li>Mentored by <a href="https://cladernyjorn.github.io/" target="_blank" rel="noopener noreferrer">Jianke Zhang</a></li>
-            </ul>
-          </div>
-        </div>
+        <h2><span class="emoji">⚙️</span>Experience</h2>
+        <h3 class="internship">
+          <span class="position"><img src="assets/latentverse.png" alt="LatentVerse logo"><span>Research Intern @ <a href="https://latentversetech.com/index.html" target="_blank" rel="noopener noreferrer">LatentVerse</a></span></span>
+          <span class="mentor">Mentored by <a href="https://cladernyjorn.github.io/" target="_blank" rel="noopener noreferrer">Jianke Zhang</a></span>
+          <span class="period"><em>Dec 2026 – Present</em><span class="city">Beijing, China</span></span>
+        </h3>
+        <ul class="work-list">
+          <li>Research focus: Robot-Use Agents (RUA) and Real2Sim2Real</li>
+          <li><strong><a href="https://latentversetech.com/assets/docs/versal_technical_report.pdf" target="_blank" rel="noopener noreferrer">Versal Technical Report</a></strong> — Contributor to Versal, a general-purpose foundation model for robotic manipulation. <a href="https://mp.weixin.qq.com/s/5-k7Fsc3sw9PI0uQ74m69A" target="_blank" rel="noopener noreferrer" lang="zh-CN">[机器之心]</a></li>
+        </ul>
       </section>
 
       <section id="awards">
